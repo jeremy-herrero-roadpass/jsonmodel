@@ -7,16 +7,28 @@ Pod::Spec.new do |s|
   s.license      = { :type => 'MIT', :file => 'LICENSE' }
   s.author       = { "Marin Todorov" => "touch-code-magazine@underplot.com" }
 
-  s.source       = { :git => "https://github.com/jsonmodel/jsonmodel.git", :tag => s.version }
+  # Point to your fork
+  s.source       = { :git => "https://github.com/jeremy-herrero-roadpass/jsonmodel.git", :tag => s.version }
 
-  s.ios.deployment_target = '6.0'
-  s.osx.deployment_target = '10.8'
-  s.watchos.deployment_target = '2.0'
-  s.tvos.deployment_target = '9.0'
+  # Modern deployment targets
+  s.ios.deployment_target     = '14.1'    # match your project
+  s.osx.deployment_target     = '10.15'
+  s.watchos.deployment_target = '7.0'
+  s.tvos.deployment_target    = '14.0'
 
-  s.source_files = 'JSONModel/**/*.{m,h}'
+  # Source files
+  s.source_files = 'JSONModel/**/*.{h,m}'
+  
+  # Make all headers public so modules work
   s.public_header_files = 'JSONModel/**/*.h'
 
+  # ARC
   s.requires_arc = true
 
+  # ✅ Make it a framework
+  s.static_framework = false
+  s.module_name = 'JSONModel'
+
+  # Link Foundation
+  s.frameworks = 'Foundation'
 end
